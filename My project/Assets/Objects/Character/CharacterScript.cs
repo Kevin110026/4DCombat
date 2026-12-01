@@ -51,6 +51,8 @@ public class CharacterScript : MonoBehaviour
     public float Damage(float damage)
     {
         float ret = stateScript.Damage(damage);
+        // Edited: start the shared character hit-flash timer.
+        lastDamageTime = Time.time;
         OnDamageObservers?.Invoke(damage);
         return ret;
     }
@@ -71,11 +73,23 @@ public class CharacterScript : MonoBehaviour
         OnConsumeBurstEnergyObservers?.Invoke();
         return ret;
     }
+    public float GainBurstEnergy(float energy)
+    {
+        float ret = stateScript.GainBurstEnergy(energy);
+        OnConsumeTotalEnergyObservers?.Invoke();
+        return ret;
+    }
     public event Action OnConsumeTotalEnergyObservers;
 
     public float ConsumeTotalEnergy(float energy)
     {
         float ret = stateScript.ConsumeTotalEnergy(energy);
+        OnConsumeTotalEnergyObservers?.Invoke();
+        return ret;
+    }
+    public float GainTotalEnergy(float energy)
+    {
+        float ret = stateScript.GainTotalEnergy(energy);
         OnConsumeTotalEnergyObservers?.Invoke();
         return ret;
     }

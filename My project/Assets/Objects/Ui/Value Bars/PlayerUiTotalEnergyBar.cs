@@ -17,6 +17,9 @@ public class PlayerUiTotalEnergyBar : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        slider.value = characterScript.stateScript.TotalEnergy / characterScript.stateScript.TotalEnergyMax;
+        if (characterScript != null)
+        {
+            slider.value = characterScript.stateScript.TotalEnergy / characterScript.stateScript.TotalEnergyMax;
+        }
     }
 }

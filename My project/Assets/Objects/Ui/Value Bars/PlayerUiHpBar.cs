@@ -17,6 +17,9 @@ public class PlayerUiHpBar : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        slider.value = characterScript.stateScript.Hp / characterScript.stateScript.HpMax;
+        if (characterScript != null)
+        {
+            slider.value = characterScript.stateScript.Hp / characterScript.stateScript.HpMax;
+        }
     }
 }

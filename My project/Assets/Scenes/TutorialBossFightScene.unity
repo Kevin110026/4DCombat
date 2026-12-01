@@ -1900,6 +1900,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252854820}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1360883197 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1233261978701826471, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+  m_PrefabInstance: {fileID: 3077131166517347906}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c30354f1a47e4c43851f6f0b4c6fd14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterUIStats
 --- !u!1 &1456061389
 GameObject:
   m_ObjectHideFlags: 0
@@ -3392,10 +3403,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1591907656234420683, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: characterScript
+      value: 
+      objectReference: {fileID: 7693644612504648705}
+    - target: {fileID: 1826585179321374562, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1826585179321374562, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3293478885678574340, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: characterScript
       value: 
       objectReference: {fileID: 2097893584}
+    - target: {fileID: 3627445987084520232, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3627445987084520232, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3895047242338313705, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -3404,6 +3435,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4080880303405592920, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: characterScript
+      value: 
+      objectReference: {fileID: 7693644612504648705}
     - target: {fileID: 4209412996820922698, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: m_Name
       value: PlayerUICanvas
@@ -3412,6 +3447,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HpBar
       objectReference: {fileID: 0}
+    - target: {fileID: 4746985005149319665, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: _characterScript
+      value: 
+      objectReference: {fileID: 2097893584}
     - target: {fileID: 5109992515118870941, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: characterScript
       value: 
@@ -3432,10 +3471,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7417494961231486399, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7417494961231486399, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7520997676073322766, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: characterScript
       value: 
       objectReference: {fileID: 2097893584}
+    - target: {fileID: 9027756903934825298, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
+      propertyPath: characterScript
+      value: 
+      objectReference: {fileID: 7693644612504648705}
     - target: {fileID: 9187416232842962183, guid: 0288ff2a1ceb7e44b8d6fc5752297d2d, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3741,6 +3792,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1903348394}
   m_SourcePrefab: {fileID: 100100000, guid: e86d3c2a1df036147b94c5445c252f52, type: 3}
+--- !u!114 &7693644612504648705 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5890789235371720558, guid: e86d3c2a1df036147b94c5445c252f52, type: 3}
+  m_PrefabInstance: {fileID: 7693644612504648704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903348390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 310934f60a74205419e0948ec8785c7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialBossScript
 --- !u!1001 &8347435792415372305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3761,6 +3823,10 @@ PrefabInstance:
       propertyPath: DesRot.y
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 3361471612345181391, guid: 32531fa4b5267ad4bbe277486c3a6503, type: 3}
+      propertyPath: BossUIStat
+      value: 
+      objectReference: {fileID: 1360883197}
     - target: {fileID: 3361471612345181391, guid: 32531fa4b5267ad4bbe277486c3a6503, type: 3}
       propertyPath: TrainDummy
       value: 

@@ -29,9 +29,11 @@ public class TutorialBossScript : CharacterScript
     [SerializeField] int stage = 0;
     private int[] stageAttackCount = { 5, 11, 999 };
     [SerializeField] int[] stageHp = { 200, 300, 600 };
-    [SerializeField] int[] stageEnergyMax = { 20, 50, 70 };
+    [SerializeField] int[] stageBurstEnergyMax = { 20, 50, 70 };
+    [SerializeField] int[] stageTotalEnergyMax = { 100, 150, 300 };
     [SerializeField] int[] stageAttackActive = { 18, 40, 60 };
-    [SerializeField] int[] stageEnergyRecovery = { 6, 16, 28 };
+    [SerializeField] int[] stageBurstEnergyTransform = { 10, 25, 35 };
+    [SerializeField] int[] stageTotalEnergyRecovery = { 3, 9, 12 };
     private bool knocked = false;
     private bool fighting = true;
     [HideInInspector] public bool start = false;
@@ -83,6 +85,9 @@ public class TutorialBossScript : CharacterScript
             Destroy(currentAttackGenerator);
             currentAttackGenerator = InstantiateAttack(KnockedAnim);
             knocked = true;
+            CharacterScript oppo = target.GetComponent<CharacterScript>();
+            oppo.GainTotalEnergy(oppo.stateScript.TotalEnergyMax / 2);
+            oppo.GainBurstEnergy(oppo.stateScript.BurstEnergy);
             if (stage < 2)
             {
                 Camera.allCameras[0].GetComponentInParent<CameraScript>().ScreenShakeFov(-10f, 0.66f, 0.34f);
@@ -137,9 +142,9 @@ public class TutorialBossScript : CharacterScript
     void EnergyRecovery()
     {
         // stateScript.burs
-        float recoveryRate = stage < 3 ? stageEnergyRecovery[stage] : 0;
-        float recovery = attackActive == true ? 0 * Time.deltaTime : recoveryRate * Time.deltaTime;
-        stateScript.BurstEnergy = Mathf.Min(stateScript.BurstEnergy + recovery, stateScript.BurstEnergyMax);
+        // float recoveryRate = stage < 3 ? stageBurstEnergyTransform[stage] : 0;
+        // float recovery = attackActive == true ? 0 * Time.deltaTime : recoveryRate * Time.deltaTime;
+        // stateScript.BurstEnergy = Mathf.Min(stateScript.BurstEnergy + recovery, stateScript.BurstEnergyMax);
     }
 
 
@@ -289,9 +294,13 @@ public class TutorialBossScript : CharacterScript
     {
         stateScript.HpMax = stageHp[stage];
         stateScript.Hp = stateScript.HpMax;
-        stateScript.BurstEnergyMax = stageEnergyMax[stage];
-        stateScript.BurstEnergy = stateScript.BurstEnergyMax;
         lastHp = stateScript.Hp;
+        stateScript.TotalEnergyMax = stageTotalEnergyMax[stage];
+        stateScript.TotalEnergyRecoverRate = stageTotalEnergyRecovery[stage];
+        stateScript.TotalEnergy = stateScript.TotalEnergyMax;
+        stateScript.BurstEnergyMax = stageBurstEnergyMax[stage];
+        stateScript.BurstEnergyTransformRate = stageBurstEnergyTransform[stage];
+        stateScript.BurstEnergy = stateScript.BurstEnergyMax;
     }
     void OnDestroy()
     {

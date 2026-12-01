@@ -26,11 +26,18 @@ public class TutorialBossSingleHitLRImproved : TutorialBossAttackGenerator
     protected virtual void Move(float normalizedDeltaTime)
     {
         float disp = distance * normalizedDeltaTime;
-        float dis = (spawner.transform.position - target.transform.position).magnitude;
+        Vector3 relativePosition = spawner.transform.position - target.transform.position;
+        float dis = relativePosition.magnitude;
+        if (dis <= Mathf.Epsilon)
+            return;
+
         float angle = disp / dis * Mathf.Rad2Deg;
-        spawner.GetComponent<CharacterController>().enabled = false;
-        spawner.transform.RotateAround(target.transform.position, transform.up, -angle);
-        spawner.GetComponent<CharacterController>().enabled = true;
+        Quaternion rotation = Quaternion.AngleAxis(-angle, transform.up);
+        Vector3 destination = target.transform.position + rotation * relativePosition;
+
+        // Edited: move through the controller so wall collisions are respected.
+        spawner.GetComponent<CharacterController>().Move(destination - spawner.transform.position);
+        spawner.transform.rotation = rotation * spawner.transform.rotation;
     }
     protected virtual bool ShouldMove()
     {

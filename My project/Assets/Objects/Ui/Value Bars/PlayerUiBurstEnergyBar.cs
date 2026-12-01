@@ -17,6 +17,9 @@ public class PlayerUiBurstEnergyBar : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        slider.value = characterScript.stateScript.BurstEnergy / characterScript.stateScript.BurstEnergyMax;
+        if (characterScript != null)
+        {
+            slider.value = characterScript.stateScript.BurstEnergy / characterScript.stateScript.BurstEnergyMax;
+        }
     }
 }

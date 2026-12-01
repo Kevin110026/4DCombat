@@ -40,8 +40,12 @@ public class CharacterStateScript : MonoBehaviour
 
     public float Damage(float damage)
     {
+        if (TotalEnergy <= 0 && BurstEnergy <= 0)
+            damage *= 10;
         Hp -= damage;
         lastDamageTime = Time.time;
+        lastConsumeTotalEnergyTime = Time.time;
+        lastConsumeBurstEnergyTime = Time.time;
         return damage;
     }
 
@@ -67,6 +71,15 @@ public class CharacterStateScript : MonoBehaviour
         lastConsumeBurstEnergyTime = Time.time;
     }
 
+    public float GainBurstEnergy(float energy)
+    {
+        float before = BurstEnergy;
+        BurstEnergy += energy;
+        if (BurstEnergy >= BurstEnergyMax)
+            BurstEnergy = BurstEnergyMax;
+        // ResetTotalEnergyCD();
+        return BurstEnergy - before;
+    }
     float lastConsumeTotalEnergyTime = 0;
     public float ConsumeTotalEnergy(float energy)
     {
@@ -80,5 +93,14 @@ public class CharacterStateScript : MonoBehaviour
     public void ResetTotalEnergyCD()
     {
         lastConsumeTotalEnergyTime = Time.time;
+    }
+    public float GainTotalEnergy(float energy)
+    {
+        float before = TotalEnergy;
+        TotalEnergy += energy;
+        if (TotalEnergy >= TotalEnergyMax)
+            TotalEnergy = TotalEnergyMax;
+        // ResetTotalEnergyCD();
+        return TotalEnergy - before;
     }
 }

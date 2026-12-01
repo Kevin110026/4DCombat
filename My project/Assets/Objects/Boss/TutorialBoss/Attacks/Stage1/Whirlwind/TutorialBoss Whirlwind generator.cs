@@ -23,6 +23,7 @@ public class TutorialBossWhirlwindgenerator : TutorialBossAnimatedAttack
             Quaternion tar = Quaternion.LookRotation(face);
             rot = Quaternion.RotateTowards(rot, tar, RotationSpeed * Time.deltaTime);
             spawner.GetComponent<CharacterController>().Move(rot * Vector3.forward * MoveSpeed * Time.deltaTime);
+            tutorialBossScript.ConsumeBurstEnergy(Time.deltaTime * 5f);
         }
     }
     GameObject windup;

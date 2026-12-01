@@ -4,6 +4,7 @@ public class Tutorial_TPtoTutorialBossFight : MonoBehaviour
 {
     [SerializeField] GameObject TutorialBoss;
     [SerializeField] GameObject TrainDummy;
+    [SerializeField] CharacterUIStats BossUIStat;
     [SerializeField] Vector3 DesPos;
     [SerializeField] Vector3 DesRot;
     void OnTriggerEnter(Collider other)
@@ -18,6 +19,7 @@ public class Tutorial_TPtoTutorialBossFight : MonoBehaviour
             ps.stateScript.TotalEnergy = ps.stateScript.TotalEnergyMax;
             TrainDummy.GetComponent<TrainDummyScript>().active = false;
             TutorialBoss.GetComponent<TutorialBossScript>().start = true;
+            BossUIStat.characterScript = TutorialBoss.GetComponent<TutorialBossScript>();
             // TutorialBoss.GetComponent<TutorialBossScript>().autoAttack = true;
         }
     }
